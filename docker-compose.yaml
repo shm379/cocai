@@ -84,10 +84,11 @@ services:
       - mysql-data:/var/lib/mysql
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
-      interval: 10s
+      interval: 60s
+      start_interval: 5s
       timeout: 5s
       retries: 10
-      start_period: 30s
+      start_period: 60s
     exclude_from_hc: true
 
 volumes:
